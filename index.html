@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شبكة الحمزة نت | Al-Hamza Net</title>
+  <style>
+    :root {
+      --bg: #050814;
+      --card: rgba(13, 21, 44, 0.78);
+      --border: rgba(0, 229, 255, 0.28);
+      --cyan: #00e5ff;
+      --blue: #2979ff;
+      --text: #eef6ff;
+      --muted: #9bb0d3;
+      --gold: #ffd166;
+      --ok: #00e676;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #0d2149, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: 92%; max-width: 1120px; margin: 0 auto; padding: 18px 0; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 8, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      display: grid; place-items: center; font-weight: 900; color: #041022;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+    }
+    .brand h1 { font-size: 1.2rem; color: #fff; }
+    .brand span { display: block; font-size: 0.78rem; color: var(--cyan); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 0.9rem; color: var(--muted); padding: 6px 12px;
+      border-radius: 8px; transition: 0.2s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(0, 229, 255, 0.12); }
+
+    /* Ticker */
+    .ticker {
+      background: rgba(0, 229, 255, 0.08);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0; overflow: hidden; white-space: nowrap;
+      font-size: 0.88rem; color: var(--gold);
+    }
+    .ticker p { display: inline-block; padding-right: 100%; animation: marquee 24s linear infinite; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
+
+    /* Hero */
+    .hero { text-align: center; padding: 54px 0 36px; }
+    .hero .verse { color: var(--gold); font-size: 0.95rem; margin-bottom: 12px; opacity: 0.92; }
+    .hero h2 {
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 900; margin-bottom: 14px;
+      background: linear-gradient(90deg, #fff, var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 680px; margin: 0 auto 24px; color: var(--muted); font-size: 1.02rem; }
+    .btn-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 12px;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer; border: none; transition: 0.25s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #031021; box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(0, 229, 255, 0.6); }
+    .btn-outline {
+      background: transparent; color: var(--cyan); border: 1px solid var(--cyan);
+    }
+    .btn-outline:hover { background: rgba(0, 229, 255, 0.12); }
+
+    /* Sections */
+    section { padding: 34px 0; }
+    .sec-title { font-size: 1.45rem; margin-bottom: 18px; border-right: 4px solid var(--cyan); padding-right: 12px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; backdrop-filter: blur(10px);
+      transition: 0.25s;
+    }
+    .card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+    .price { font-size: 1.55rem; font-weight: 900; color: var(--cyan); margin: 8px 0; }
+    .price small { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+    .tag {
+      display: inline-block; font-size: 0.78rem; padding: 3px 10px;
+      border-radius: 99px; background: rgba(0, 229, 255, 0.14); color: var(--cyan); margin-bottom: 8px;
+    }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .card .btn { width: 100%; text-align: center; margin-top: 14px; padding: 10px; }
+
+    /* Info Box */
+    .info-box {
+      background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(41,121,255,0.12));
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    .list li::before { content: "✦ "; color: var(--cyan); }
+
+    /* Contact Form */
+    form { display: grid; gap: 12px; max-width: 560px; margin-top: 12px; }
+    input, textarea, select {
+      width: 100%; padding: 12px; border-radius: 10px;
+      background: rgba(5, 8, 20, 0.8); border: 1px solid var(--border);
+      color: #fff; font-size: 0.95rem;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--cyan); }
+    #form-msg { margin-top: 10px; font-weight: 700; color: var(--ok); display: none; }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 24px 0 34px; margin-top: 24px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo-badge">HN</div>
+        <div>
+          <h1>شبكة الحمزة نت</h1>
+          <span>Al-Hamza Net • www.hmza.net</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#packages">الباقات</a>
+        <a href="#coverage">التغطية</a>
+        <a href="#equipment">المعدات والخدمات</a>
+        <a href="#cards">موزع الكروت</a>
+        <a href="#contact">الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <p>أهلاً بكم في شبكة الحمزة نت بإدارة أبو حمزة — سرعة عالية واستقرار دائم في خربة الورد والمناطق المجاورة — للاشتراك والدعم الفني: 0983192697 — تم تفعيل البرج الجديد لتغطية العادلية، المطلة، خربة الشياب، وديار علي.</p>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="verse">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h2>إنترنت فائق السرعة واستقرار يعتمد عليه</h2>
+      <p>المزود الرسمي لخدمات الإنترنت اللاسلكي والاتصالات في خربة الورد — ريف دمشق. باقات منزلية وتجارية، كروت هوتسبوت مسبقة الدفع، وتركيب أحدث أطباق البث والاستقبال.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#packages">استعرض الباقات الشهرية</a>
+        <a class="btn btn-outline" href="https://wa.me/963983192697" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+      </div>
+    </section>
+
+    <section id="packages">
+      <h2 class="sec-title">باقات الإنترنت الشهرية</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">اقتصادية</span>
+          <h3>سرعة 2 Mbps</h3>
+          <div class="price">135,000 <small>ل.س / شهرياً</small></div>
+          <p class="muted">مناسبة للتصفح، واتساب، والمكالمات الصوتية.</p>
+          <a class="btn btn-outline" href="https://wa.me/963983192697?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%202%20%D9%85%D9%8A%D8%BA%D8%A7%20%D8%A8%D8%B3%D8%B9%D8%B1%20135000" target="_blank" rel="noopener">طلب الباقة</a>
+        </div>
+        <div class="card">
+          <span class="tag">منزلية</span>
+          <h3>سرعة 3 Mbps</h3>
+          <div class="price">175,000 <small>ل.س / شهرياً</small></div>
+          <p class="muted">مثالية للاستخدام العائلي الخفيف ومشاهدة الفيديو.</p>
+          <a class="btn btn-outline" href="https://wa.me/963983192697?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D9%85%D9%8A%D8%BA%D8%A7%20%D8%A8%D8%B3%D8%B9%D8%B1%20175000" target="_blank" rel="noopener">طلب الباقة</a>
+        </div>
+        <div class="card">
+          <span class="tag">الأكثر طلباً</span>
+          <h3>سرعة 4 Mbps</h3>
+          <div class="price">220,000 <small>ل.س / شهرياً</small></div>
+          <p class="muted">أداء ممتاز لعدة أجهزة، بث مباشر، وتطبيقات التواصل.</p>
+          <a class="btn btn-primary" href="https://wa.me/963983192697?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%204%20%D9%85%D9%8A%D8%BA%D8%A7%20%D8%A8%D8%B3%D8%B9%D8%B1%20220000" target="_blank" rel="noopener">طلب الباقة</a>
+        </div>
+        <div class="card">
+          <span class="tag">سريعة</span>
+          <h3>سرعة 6 Mbps</h3>
+          <div class="price">300,000 <small>ل.س / شهرياً</small></div>
+          <p class="muted">مناسبة للعائلات الكبيرة، الألعاب، والتحميل السريع.</p>
+          <a class="btn btn-outline" href="https://wa.me/963983192697?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%206%20%D9%85%D9%8A%D8%BA%D8%A7%20%D8%A8%D8%B3%D8%B9%D8%B1%20300000" target="_blank" rel="noopener">طلب الباقة</a>
+        </div>
+        <div class="card">
+          <span class="tag">VIP</span>
+          <h3>سرعة 8 Mbps</h3>
+          <div class="price">375,000 <small>ل.س / شهرياً</small></div>
+          <p class="muted">استقرار عالٍ للمكاتب والمحلات والاستخدام المكثف.</p>
+          <a class="btn btn-outline" href="https://wa.me/963983192697?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%208%20%D9%85%D9%8A%D8%BA%D8%A7%20%D8%A8%D8%B3%D8%B9%D8%B1%20375000" target="_blank" rel="noopener">طلب الباقة</a>
+        </div>
+        <div class="card">
+          <span class="tag">فائقة</span>
+          <h3>سرعة 10 Mbps</h3>
+          <div class="price">500,000 <small>ل.س / شهرياً</small></div>
+          <p class="muted">أعلى سرعة للشركات والأعمال والمشاريع الاحترافية.</p>
+          <a class="btn btn-outline" href="https://wa.me/963983192697?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%2010%20%D9%85%D9%8A%D8%BA%D8%A7%20%D8%A8%D8%B3%D8%B9%D8%B1%20500000" target="_blank" rel="noopener">طلب الباقة</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage">
+      <h2 class="sec-title">مناطق التغطية</h2>
+      <div class="info-box">
+        <p>تم تشغيل البرج الجديد لتوسيع التغطية وتقديم إشارة قوية ومستقرة في:</p>
+        <ul class="list">
+          <li>خربة الورد (المركز الرئيسي — الساحة)</li>
+          <li>العادلية والمطلة</li>
+          <li>خربة الشياب وديار علي</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="equipment">
+      <h2 class="sec-title">المعدات والخدمات المتوفرة</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>أطباق الاستقبال</h3>
+          <p class="muted">تأمين وتركيب وبرمجة أطباق Ubiquiti LiteBeam و Cambium مع توجيه دقيق لأفضل إشارة.</p>
+        </div>
+        <div class="card">
+          <h3>الراوترات والحماية</h3>
+          <p class="muted">راوترات Netis، كابلات شبكات أصلية، أنظمة بطاريات، وحماية من ارتفاع الجهد والصواعق.</p>
+        </div>
+        <div class="card">
+          <h3>كروت ورصيد</h3>
+          <p class="muted">كروت هوتسبوت مسبقة الدفع، وخدمات تحويل رصيد سيريتل لجميع الشبكات.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards">
+      <h2 class="sec-title">الموزع المعتمد لكروت الهوتسبوت</h2>
+      <div class="info-box">
+        <h3>مركز سما لخدمات الموبايل</h3>
+        <p class="muted">العنوان: شارع الصفوري — بجانب صيدلية البهاء. تتوفر جميع فئات الكروت على مدار اليوم.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="sec-title">اكتب رسالة للمدير حمزة</h2>
+      <div class="card">
+        <p class="muted">أرسل استفسارك أو طلب التركيب وسيتم التواصل معك مباشرة. للمكالمات السريعة وواتساب: <strong>0983192697</strong></p>
+        <form id="msg-form">
+          <input type="text" id="sender-name" placeholder="الاسم الكريم" required />
+          <input type="tel" id="sender-phone" placeholder="رقم الجوال / واتساب" required />
+          <textarea id="sender-text" rows="3" placeholder="اكتب رسالتك أو المنطقة والباقة المطلوبة..." required></textarea>
+          <button type="submit" class="btn btn-primary">إرسال الرسالة عبر واتساب</button>
+        </form>
+        <div id="form-msg">تم تجهيز رسالتك بنجاح!</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 شبكة الحمزة نت (Al-Hamza Net) — بإدارة أبو حمزة | خربة الورد، الساحة | 0983192697
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("msg-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("sender-name").value.trim();
+      var phone = document.getElementById("sender-phone").value.trim();
+      var text = document.getElementById("sender-text").value.trim();
+      var fullMsg = "مرحباً أبو حمزة، أنا: " + name + "\nرقمي: " + phone + "\nالرسالة: " + text;
+      document.getElementById("form-msg").style.display = "block";
+      window.open("https://wa.me/963983192697?text=" + encodeURIComponent(fullMsg), "_blank");
+    });
+  </script>
+</body>
+</html>
